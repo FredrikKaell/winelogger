@@ -24,7 +24,7 @@ def _setup_logger():
     try:
         log_dir = config.LOG_DIR
 
-        log_filename = f"reserving_{date.today().strftime("%Y%m%d")}.log"
+        log_filename = f"LOG_{date.today().strftime("%Y%m%d")}.log"
         log_file = log_dir / log_filename
 
         file_handler = logging.FileHandler(log_file, encoding='utf-8')
