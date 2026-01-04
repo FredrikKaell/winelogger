@@ -1,6 +1,7 @@
 import json
 
 from winelog.utils import logger
+from winelog.config import RECORD_FIELDS
 
 def parse_json(json_string, max_size = 1024*1024):    
     if len(json_string) > max_size:
@@ -16,4 +17,8 @@ def parse_json(json_string, max_size = 1024*1024):
         logger.error(f"JSON must be an object")
     
     for i, record in enumerate(data):
-        pass
+        if record.lower() not in RECORD_FIELDS:
+            logger.warning(f"{record} not in acceptable fields. Removing {record}")
+            data.pop(record)
+            
+    return data
