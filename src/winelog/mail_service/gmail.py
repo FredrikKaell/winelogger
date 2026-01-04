@@ -10,7 +10,9 @@ from googleapiclient.errors import HttpError
 
 import winelog.config as wl_config
 from winelog.utils import logger
-SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
+
+SCOPES = ["https://www.googleapis.com/auth/gmail.modify"]
+# SCOPES = ["https://www.googleapis.com/auth/gmail.readonly"]
 
 CREDENTIALS_FILE = wl_config.CREDENTIAL_DIR / "credentials.json"
 TOKEN_FILE = wl_config.CREDENTIAL_DIR / "token.json"
@@ -86,8 +88,14 @@ def get_emails():
                 if tmp_dict["from"] in wl_config.ALLOWED_EMAILS:
                     number_of_messages += 1
                     value_list.append(tmp_dict)
+                    
+                    service.users().messages().modify(
+                        userId='me',
+                        id=message['id'],
+                        body={'removeLabelIds': ['UNREAD']}
+                    ).execute()
 
-        logger.log(f"{number_of_messages} was read from G-mail.")
+        logger.log(f"{number_of_messages} messages was read from G-mail.")
                     
         return(value_list)
     except Exception as error:
