@@ -24,3 +24,4 @@ CREDENTIAL_DIR = PROJECT_ROOT / 'credentials'
 #####################################
 
 ALLOWED_EMAILS = ['"Fredrik Käll" <fredrik.kall@outlook.com>']
+RECORD_FIELDS = ['producer', 'country', 'region', 'grapes', 'year', 'rating', 'notes']
