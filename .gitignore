@@ -1,6 +1,7 @@
 .venv/
 credentials/
 logs/
+data/
 
 *egg-info*
 __pycache__
