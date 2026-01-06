@@ -4,6 +4,7 @@ from winelog.config import DATA_DIR
 from winelog.utils import logger
 
 def save_to_file(data, author):
+    logger.info(f"New line added to file")
     with open(DATA_DIR / "reviews.json", "r+", encoding='utf8') as f:
         file_data = json.load(f)
         

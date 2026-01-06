@@ -13,7 +13,9 @@ def subject_router(obj : dict):
     try:
         if obj['subject'].lower() == "add wine":
             data = parse_json(obj['msg'])
-            save_to_file(data)
+            print(data)
+            print(obj['from'])
+            save_to_file(data, obj['from'])
         elif obj['subject'].lower() == 'Top 5':
             return
         else:
@@ -23,5 +25,4 @@ def subject_router(obj : dict):
 
 
 if __name__ == '__main__':
-    # print(get_emails()[0])
     subject_router(get_emails()[0])
