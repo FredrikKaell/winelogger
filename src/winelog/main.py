@@ -4,7 +4,8 @@ from winelog.mail_service.gmail import get_emails
 from winelog.handler.processor import subject_router
 from winelog.utils import logger
 
-def run():
+def main():
+    print("Started looking for emails! Running....")
     isRunning = True
     logger.info(f"Script started! Getting emails every 5th minute.")
     while isRunning:
@@ -17,5 +18,7 @@ def run():
         
         
 
+# def main():
+#     print("Hello world!")
 if __name__ == "__main__":
-    run() 
+    main() 
